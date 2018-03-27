@@ -1,5 +1,3 @@
-# CLI Analysis
-
 This document provides analysis for the Fn CLI, comparisons to other cloud functions CLI's and other CLI's, such as Kubernetes, Docker, and Git.
 
 ### Existing Hierarchal Structure
