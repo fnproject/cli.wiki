@@ -86,7 +86,7 @@ Gcloud structure their CLI similarly to that of OCI and Fn CLI:
 gcloud <group> <command>
 ```
 #### Cloud Foundry (cf)
-Cf follows a different structure, they include the <group> and <command> into a singular command, such as 'cf delete-routes' rather than 'cf <delete> <routes> / <routes> <delete>. This is a sensible structure way when their is a large amount of groups that share common commands. They also use the plural of the group to list routes/apps/services making the <list> command redundant. 
+Cf follows a different structure, they include the <group> and <command> into a singular command, such as 'cf delete-routes' rather than 'cf <delete> <routes> / <routes> <delete>. This is a sensible structure way when there is a large amount of groups that share common commands. They also use the plural of the group to list routes/apps/services making the <list> command redundant. 
 ```
 cf <global options> <command> <arguments> <command options>
 cf delete <APP_NAME>
