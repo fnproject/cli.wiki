@@ -163,6 +163,9 @@ The help text within the CLI should be consistent throughout and easy to read.
 * The help text for groups that share common commands should be ordered the same. 
 * Tidy up any duplicate commands.
 
+### Suggested further changes
+* Have 'fn update' update the cli aswell -> [fn update cli](https://github.com/fnproject/cli/issues/205)
+
 ### To note
 * fn logs help text - 'manage function calls for apps' which is the wrong help text.
 * All sub-commands of 'fn images' exist as top-level commands
