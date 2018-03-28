@@ -42,28 +42,26 @@ fn deploy-app
 ### Verb to Noun matrix
 This is useful to see if it makes sense to group together verbs for specific nouns. From the table below apps and routes are the only 2 nouns that share common verbs. With many of the other verbs and nouns having no connection to each other.
 
-```
-                                                      Noun
-Verb      start update build-server init apps routes images lambda calls deploy logs test help run call build
-create	                                  ✔	 ✔	          	
-call	                                         ✔     ✔                                                        
-delete                                    ✔      ✔
-list                                      ✔      ✔                   ✔
-update                                    ✔      ✔
-*config                                                ✔
-deploy                                                 ✔
-bump                                                   ✔
-list                                                   ✔
-test                                                   ✔
-inspect                                                ✔
-config                                    ✔      ✔    
-* set                                     ✔
-* get                                     ✔
-* list                                    ✔
-* unset
-get                                                                  ✔
-aws-import 	                                              ✔
-```
+| **Verb**|**start**|**update**|**build-server**|**init**|**apps**|**routes**|**images**|**lamba**|**calls**|**deploy**|**logs**|**test**|**help**|**call**|**build**|
+| --- | :---:| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | 
+|create |||||✔️|✔️|||||||||| 
+|call   ||||||✔️|✔️||||||||| 
+|delete |||||✔️|✔️|||||||||| 
+|list   |||||✔️|✔️|||✔️||||||| 
+|update |||||||✔️||||||||| 
+|*config|||||||✔️||||||||| 
+|deploy |||||||✔️||||||||| 
+|bump   |||||||✔️||||||||| 
+|list   |||||||✔️||||||||| 
+|test   |||||||✔️||||||||| 
+|inspect|||||||✔️||||||||| 
+|config |||||✔️|✔️|||||||||| 
+|*set   |||||✔️||||||||||| 
+|*get   |||||✔️||||||||||| 
+|*list  |||||✔️||||||||||| 
+|*unset |||||✔️||||||||||| 
+|get    |||||||||✔️||||||| 
+|lambda ||||||||✔️|||||||| 
 
 ### Singular vs Plural vs Both
 When using a command such as 'create, update, delete' that are only applicable to a singular app is it reasonable to use the plural 'apps'. Within the help text of the fn CLI for these commands, they are referred to as doing a single command. Should we use apps to determine multiple objects that can be affected and apps for singular commands? On the other hand, should we support both apps and app?
@@ -73,7 +71,7 @@ When using a command such as 'create, update, delete' that are only applicable t
 
 When compared to other cloud function providers the Fn CLI is structured similarly.
 
-#### OCI CLI 
+#### Oracle Cloud Infrastructure (OCI) CLI 
 The OCI CLI syntax groups the commands by type, such as instance, bucket, etc, dependant on their service. This follows the same structure as Fn CLI.
 ```
 oci <service> <type> <action> <options>
@@ -100,23 +98,30 @@ However, when comparing the Fn CLI to Docker, Kubernetes, and Git, which develop
 kubectl <command> <type> <name>
 kubectl create service foo
 ```
-Where command specifies the operation that you want to perform: create, get, delete, list. Type specifies the resource you wish to perform this command such as pod/pods. Docker and git both use a similar structure:
+Where command specifies the operation that you want to perform: create, get, delete, list. Type specifies the resource you wish to perform this command such as pod/pods. Docker also uses a similar structure:
 ```
 docker  <command> <args> 
 docker start CONTAINER
-
+```
+However, git is similar to that of Kubernetes and docker:
+```
 git <command> <args>
 git pull origin master
+```
+but typically structures their common commands similar to fn CLI.
+```
+git <group> <command>
+git branch x
+git remote x
 ```
 
 ### CLI Syntax Comparison Matrix
 
-```
-                Fn	OCI	Google Cloud Functions	 CloudFoundry	 Kubernetes    Docker	Git
-<noun><verb>	✔	 ✔	          ✔	
-<verb><noun>	                                                              ✔          ✔       ✔
-<verb-noun>	                                              ✔
-```	
+|  | **Fn** | **OCI** | **Google Cloud Functions** | **CloudFoundry** | **Kubernetes** | **Docker** |  **Git**  |
+| --- | :---:| :---: | :---: | :---: | :---: | :---: | :---: | 
+|noun, verb| ✔️  | ✔️  | ✔️| | | | 
+|verb, noun| | | | | ✔️|✔️| ✔️ | 
+|noun-verb| | | |✔️| | |
 
 
 ### Logical Groupings
