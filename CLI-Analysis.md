@@ -79,7 +79,7 @@ oci compute instance launch
 oci os bucket create
 ```
 #### Google Cloud Functions (gcloud)
-Gcloud structure their CLI similarly to that of OCI and Fn CLI:
+Gcloud structure their CLI similarly to that of Oracle Cloud Infrastructure and Fn CLI:
 ```
 gcloud <group> <command>
 ```
@@ -117,7 +117,7 @@ git remote x
 
 ### CLI Syntax Comparison Matrix
 
-|  | **Fn** | **OCI** | **Google Cloud Functions** | **CloudFoundry** | **Kubernetes** | **Docker** |  **Git**  |
+|  | **Fn** | **Oracle Cloud Infrastructure** | **Google Cloud Functions** | **CloudFoundry** | **Kubernetes** | **Docker** |  **Git**  |
 | --- | :---:| :---: | :---: | :---: | :---: | :---: | :---: | 
 |noun, verb| ✔️  | ✔️  | ✔️| | | | 
 |verb, noun| | | | | ✔️|✔️| ✔️ | 
