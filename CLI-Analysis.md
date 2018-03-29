@@ -47,12 +47,10 @@ This is useful to see if it makes sense to group together verbs for specific nou
 |create |||||✔️|✔️|||||||||| 
 |call   ||||||✔️|✔️||||||||| 
 |delete |||||✔️|✔️|||||||||| 
-|list   |||||✔️|✔️|||✔️||||||| 
+|list   |||||✔️|✔️|✔️||✔️||||||| 
 |update |||||||✔️||||||||| 
-|*config|||||||✔️||||||||| 
 |deploy |||||||✔️||||||||| 
 |bump   |||||||✔️||||||||| 
-|list   |||||||✔️||||||||| 
 |test   |||||||✔️||||||||| 
 |inspect|||||||✔️||||||||| 
 |config |||||✔️|✔️|||||||||| 
