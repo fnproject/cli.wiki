@@ -1,5 +1,3 @@
-# CLI Proposal of a [verb] [noun] structure
-
 The Fn CLI is currently structured [noun] [verb] however, we believe a more intuitive approach would be [verb] [noun]. It makes sense to write up a detailed proposal of what a <verb> <noun> CLI would look like in relation to our [CLI Analysis](https://github.com/fnproject/cli/wiki/CLI-Analysis).
 
 
