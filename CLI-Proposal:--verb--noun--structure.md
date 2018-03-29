@@ -74,7 +74,7 @@ All subcommands of 'fn images' exist as top-level commands, this makes the use o
 ## Logical Grouping of Commands
 As we've seen in other CLI's, logically grouping commands together within the help text is a common practice and makes it easier for developers.
 
-|**Management**|**Server**|**ToubleShooting**|**Other**|
+|**Management**|**Server**|**TroubleShooting**|**Other**|
 | :---: | :---: | :---: | :---: |
 |create|start|logs|help|
 |delete|update|inspect|version|
