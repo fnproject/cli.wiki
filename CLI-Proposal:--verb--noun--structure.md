@@ -171,7 +171,7 @@ LEARN MORE:
 ~ $ fn unset (app?) config <app> <key>
 ~ $ fn unset (route?) config <app> </path> <key>
 ```
-_This option is open for discussion as the approach we propose to take wit 'list' is to use the plural of the object to replace the list command:_
+_This option is open for discussion as the approach we propose to take with 'list' is to use the plural of the object to replace the list command:_
 ```
 ~ $ fn apps config <app>                   ||         fn list app config(s?) <app>
 ~ $ fn routes config <app> </path>         ||         fn list route config(s?) <app> </path>
