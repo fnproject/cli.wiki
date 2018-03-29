@@ -77,7 +77,7 @@ As we've seen in other CLI's, logically grouping commands together within the he
 |**Management**|**Server**|**ToubleShooting**|**Other**|
 | :---: | :---: | :---: | :---: |
 |create|start|logs|help|
-|delete|update|inpsect|version|
+|delete|update|inspect|version|
 |update|build-server|test||
 |call||||
 |push||||
