@@ -48,7 +48,7 @@ This is useful to see if it makes sense to group together verbs for specific nou
 |call   ||||||✔️|✔️||||||||| 
 |delete |||||✔️|✔️|||||||||| 
 |list   |||||✔️|✔️|✔️||✔️||||||| 
-|update |||||||✔️||||||||| 
+|update |||||✔️|✔️|||||||||| 
 |deploy |||||||✔️||||||||| 
 |bump   |||||||✔️||||||||| 
 |test   |||||||✔️||||||||| 
