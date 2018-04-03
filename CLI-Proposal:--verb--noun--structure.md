@@ -175,12 +175,11 @@ USAGE:
 #### get 
 ```
 COMMANDS:
-     app       get a sepcified app
+     app       get a specified app
      route     get a specified route
-     config    get config for apps and routes
+     config    get configuration for apps and routes
      call      get a specified call
      logs      get logs for a call
-     context   get context for app ?? (need to write this up)
 
 USAGE:
      fn get app <app>
@@ -188,31 +187,26 @@ USAGE:
      fn get config app <app> <key>
      fn get call <app> <call-id>
      fn get logs <app> <call-id>
-     fn get context <app>
 ```
 
 #### set
 ```
 COMMANDS:
      config   set configuration for apps and routes 
-     context  set context for apps
 
 USAGE:
      fn set config app <app> <key> <value>
      fn set config route <app> </path> <key> <value>
-     fn set context ?? (need to do more to this)
 ```
 
 #### unset
 ```
 COMMANDS:
      config   unset configuration for apps and routes 
-     context  unset context for apps
 
 USAGE:
      fn unset config app <app> <key> 
      fn unset config route <app> </path> <key> 
-     fn unset context ?? (need to do more to this)
 ```
 
 #### list
