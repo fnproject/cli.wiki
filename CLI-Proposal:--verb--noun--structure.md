@@ -21,7 +21,6 @@ With the second-level commands referring to the groups:
 |:---:|
 |apps / app|
 |routes / route|
-|images?? / image??|
 |calls / call|
 
 
@@ -61,8 +60,8 @@ Status: success
 
 All subcommands of 'fn images' exist as top-level commands, this makes the use of images redundant and should be removed:
 ```
-~ $ fn images build/bump/cll/deploy/push/run/test ...
-~ $ fn build/bump/cll/deploy/push/run/test ...
+~ $ fn images build/bump/call/deploy/push/run/test ...
+~ $ fn build/bump/call/deploy/push/run/test ...
 ```
 
 ## Logical Grouping of Commands
@@ -134,6 +133,110 @@ LEARN MORE:
    https://github.com/fnproject/fn
 ```
 
+## Details of commands and usages
+
+#### create, c
+```
+COMMANDS:
+     app     create a new app
+     route   create a new route
+
+USAGE:
+     fn create app <app>
+     fn create route <app> </path> 
+```
+
+#### delete, d
+```
+COMMANDS:
+     app     delete an app
+     route   delete a route
+
+USAGE:
+     fn delete app <app>
+     fn delete route <app> </path> 
+```
+
+#### update, u
+```
+COMMANDS:
+     app      create an app
+     route    update a route
+     server   update server (pulls latest version)
+     cli      update cli (pulls latest version)
+
+USAGE:
+     fn update app <app>
+     fn update route <app> </path> 
+     fn update server
+     fn update cli
+```
+
+#### get 
+```
+COMMANDS:
+     app       get a sepcified app
+     route     get a specified route
+     config    get config for apps and routes
+     call      get a specified call
+     logs      get logs for a call
+     context   get context for app ?? (need to write this up)
+
+USAGE:
+     fn get app <app>
+     fn get route <app> </path> 
+     fn get config app <app> <key>
+     fn get call <app> <call-id>
+     fn get logs <app> <call-id>
+     fn get context <app>
+```
+
+#### set
+```
+COMMANDS:
+     config   set configuration for apps and routes 
+     context  set context for apps
+
+USAGE:
+     fn set config app <app> <key> <value>
+     fn set config route <app> </path> <key> <value>
+     fn set context ?? (need to do more to this)
+```
+
+#### unset
+```
+COMMANDS:
+     config   unset configuration for apps and routes 
+     context  unset context for apps
+
+USAGE:
+     fn unset config app <app> <key> 
+     fn unset config route <app> </path> <key> 
+     fn unset context ?? (need to do more to this)
+```
+
+#### list
+```
+COMMANDS:
+     apps     display all apps 
+     routes   display all routes for specific
+     calls    display all calls 
+     config   display all configs for apps and routes
+
+OPTIONAL:
+     <app>:     to specify an app
+     </path>:  to specify a route
+     
+USAGE:
+     fn list apps
+     fn list routes          (all routes)
+     fn list routes <app>    (specific to an app)
+     fn list calls           (all calls)
+     fn list calls <app>     (specific to an app)
+     fn list config <app>
+     fn list config </path>
+```
+ 
 ## Examples:
 #### Developer user experience (initial):
 ```
