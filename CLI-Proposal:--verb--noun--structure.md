@@ -67,21 +67,15 @@ All subcommands of 'fn images' exist as top-level commands, this makes the use o
 ## Logical Grouping of Commands
 Its common practice for other CLI's to logically group commands together within the help text, this makes it easier for developers to scan through a more structure help text.
 
-|**Management**|**Server**|**TroubleShooting**|**Other**|
+|**Management**|**Development**|**Server**|**Other**|
 | :---: | :---: | :---: | :---: |
-|create|start|logs|help|
-|delete|update|inspect|version|
-|update|build-server|test||
-|call||||
-|list||||
-|push||||
-|run||||
-|bump||||
-|deploy||||
-|init||||
-|get||||
-|set||||
-|unset||||
+|create|run|start|help|
+|delete|test|update|version|
+|update|call|build-server||
+|list|init|||
+|get|deploy|||
+|set|bump|||
+|unset|push|||
 
 ## Help Text:
 The result of 'fn help' would be as follows:
@@ -98,26 +92,24 @@ SERVER COMMANDS:
      build-server  builds custom fn server
 
 MANAGEMENT COMMANDS:
-     init          create a local func.yaml file
      create, c     create a new app/route
      list, l       list all app's/route's/calls
      update, u     update an app/route
-     config        manage your apps's/route's function configs
      delete, d     delete an app/route
-     call          call a remote function
-     deploy        deploys a function to the functions server. (bumps, build, pushes and updates route)
-     build         build function version
-     bump          bump function version
-     push          push function to Docker Hub
      get           get function call info per app
      set           set specific features ?
      unset         Unset specific features ?
      aws-import    converts an existing Lambda function to an image, where the function code is downloaded to a 
                    directory in the current working directory that has the same name as the Lambda function.
 
-TROUBLESHOOTING COMMANDS:
-     inspect, i    retrieve one or all apps/routes properties
-     logs          get logs for a call. Must provide call_id or last to retrieve the most recent calls logs.
+DEVELOPMENT COMMANDS:
+     init          create a local func.yaml file
+     call          call a remote function
+     deploy        deploys a function to the functions server. (bumps, build, pushes and updates route)
+     build         build function version
+     bump          bump function version
+     push          push function to Docker Hub
+     run           run a function locally
      test          run functions test if present
 
 OTHER COMMANDS:
