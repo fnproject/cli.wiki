@@ -6,7 +6,7 @@ The [Verb Noun matrix](https://github.com/fnproject/cli/wiki/CLI-Analysis#verb-t
 |:---:|:---:|
 |start|create|
 |update|delete| 
-|build-server|list ?|
+|build-server|list|
 |init|update|
 |deploy|bump|
 |test|inspect|
@@ -26,22 +26,22 @@ With the second-level commands referring to the groups:
 
 
 _note:_ 
-There is confusion about the use of apps/routes vs app/route, singular use of `app/route/call/image`. Looking back at [Singular vs Plural](https://github.com/fnproject/cli/wiki/CLI-Analysis#singular-vs-plural-vs-both) the use of singular when using one of the top-level commands is understanble:
+There is confusion about the use of apps/routes vs app/route (singular use of `app/route/call/image`). Looking back at [Singular vs Plural](https://github.com/fnproject/cli/wiki/CLI-Analysis#singular-vs-plural-vs-both) the use of both plural and singular nouns are both valid:
 ```
-~ $ fn create app <app>
-~ $ fn delete route <app> </route>
+~ $ fn create app/apps <app>
+~ $ fn delete route/routes <app> </route>
 ```
-The plural use of `apps/routes/images/calls` should be used when you expect actions to take place on 1 to many objects. By removing the command `list` and replacing with the plural second-level commands to produce a list:
+When using 'fn get' and 'fn list', get is used to return a single object, specificly a function call, and list is used to return multiple apps/routes/calls etc. 
 ```
-~ $ fn apps
+~ $ fn list apps
 java-app
 string-reverse-app
 
-~ $ fn routes java-app
+~ $ fn list routes java-app
 /hello-java-function  <dockerhub_username>/hello2:0.0.2	   localhost:8080/r/java-app/hello-java-function
 /test-route           <dockerhub_username>/hello2:0.0.2	   localhost:8080/r/java-app/test-route
 
-~ $ fn calls <app>
+~ $ fn list calls <app>
 ID: 01C9RQPM7G47WG200000000000
 App: java-app
 Route: /hello-java-function
@@ -59,11 +59,6 @@ Completed At: 2018-03-29T09:04:30.441Z
 Status: success
 ```
 
-When listing calls you can currently use `fn calls get <app> <call-id>` to get a specific call. As this only returns one call it makes sense to follow the same structure mentioned previously and use `get` as the top-level command and 'call` as the second-level command:
-```
-~ $ fn get call <app> <call-id>
-```
-
 All subcommands of 'fn images' exist as top-level commands, this makes the use of images redundant and should be removed:
 ```
 ~ $ fn images build/bump/cll/deploy/push/run/test ...
@@ -79,6 +74,7 @@ Its common practice for other CLI's to logically group commands together within 
 |delete|update|inspect|version|
 |update|build-server|test||
 |call||||
+|list||||
 |push||||
 |run||||
 |bump||||
@@ -105,6 +101,7 @@ SERVER COMMANDS:
 MANAGEMENT COMMANDS:
      init          create a local func.yaml file
      create, c     create a new app/route
+     list, l       list all app's/route's/calls
      update, u     update an app/route
      config        manage your apps's/route's function configs
      delete, d     delete an app/route
@@ -143,20 +140,20 @@ LEARN MORE:
 ~ $ fn init --runtime java <app>
 ~ $ fn run
 ~ $ fn create route <app> </path> --image <image>
-~ $ fn routes <app> 
+~ $ fn list routes <app> 
 ~ $ fn deploy --app <app>
 ~ $ fn call <app> </path>
-~ $ fn calls <app>
-~ $ fn get call <app> <call-id>
+~ $ fn list calls <app>
+~ $ fn get calls <app> <call-id>
 ```
 
 #### Trouble Shooting:
 ```
-~ $ fn logs <app> <call-id>
+~ $ fn get logs <app> <call-id>
 ~ $ fn inspect app <app>
 ~ $ fn inspect route <app> </path>
-~ $ fn calls <app>
-~ $ fn get call <app> <call-id>
+~ $ fn list calls <app>
+~ $ fn get calls <app> <call-id>
 ```
 
 #### Configuration Management Process
@@ -172,7 +169,7 @@ LEARN MORE:
 ```
 _This option is open for discussion as the approach proposec to take with 'list' is to use the plural of the object to replace the list command:_
 ```
-~ $ fn apps config <app>                   ||         fn list app config(s?) <app>
-~ $ fn routes config <app> </path>         ||         fn list route config(s?) <app> </path>
+~ $ fn apps config <app>                   ||         fn list apps config(s?) <app>
+~ $ fn routes config <app> </path>         ||         fn list routes config(s?) <app> </path>
 ```
 
