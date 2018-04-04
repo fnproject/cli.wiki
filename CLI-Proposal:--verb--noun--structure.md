@@ -127,7 +127,7 @@ LEARN MORE:
    https://github.com/fnproject/fn
 ```
 
-## Details of commands and usages
+## Details of commands with examples
 
 #### create, c
 ```
