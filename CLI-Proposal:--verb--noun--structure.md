@@ -279,11 +279,8 @@ EXAMPLE:
 
 #### start
 ```
-COMMANDS:
-     server    starts a functions server
-
 EXAMPLE:
-     fn start server
+     fn start
 ```
 
 #### build-server
