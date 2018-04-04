@@ -70,8 +70,8 @@ Its common practice for other CLI's to logically group commands together within 
 |**Management**|**Development**|**Server**|**Other**|
 | :---: | :---: | :---: | :---: |
 |create|run|start|help|
-|delete|test|update|version|
-|update|call|build-server||
+|delete|test|build-server|version|
+|update|call|||
 |list|init|||
 |get|deploy|||
 |set|bump|||
@@ -133,7 +133,7 @@ COMMANDS:
      app     create a new app
      route   create a new route
 
-USAGE:
+EXAMPLE:
      fn create app <app>
      fn create route <app> </path> 
 ```
@@ -144,7 +144,7 @@ COMMANDS:
      app     delete an app
      route   delete a route
 
-USAGE:
+EXAMPLE:
      fn delete app <app>
      fn delete route <app> </path> 
 ```
@@ -157,7 +157,7 @@ COMMANDS:
      server   update server (pulls latest version)
      cli      update cli (pulls latest version)
 
-USAGE:
+EXAMPLE:
      fn update app <app>
      fn update route <app> </path> 
      fn update server
@@ -173,7 +173,7 @@ COMMANDS:
      call      get a specified call
      logs      get logs for a call
 
-USAGE:
+EXAMPLE:
      fn get app <app>
      fn get route <app> </path> 
      fn get config app <app> <key>
@@ -186,7 +186,7 @@ USAGE:
 COMMANDS:
      config   set configuration for apps and routes 
 
-USAGE:
+EXAMPLE:
      fn set config app <app> <key> <value>
      fn set config route <app> </path> <key> <value>
 ```
@@ -196,12 +196,12 @@ USAGE:
 COMMANDS:
      config   unset configuration for apps and routes 
 
-USAGE:
+EXAMPLE:
      fn unset config app <app> <key> 
      fn unset config route <app> </path> <key> 
 ```
 
-#### list
+#### list, l
 ```
 COMMANDS:
      apps     display all apps 
@@ -211,9 +211,9 @@ COMMANDS:
 
 OPTIONAL:
      <app>:     to specify an app
-     </path>:  to specify a route
+     </path>:   to specify a route
      
-USAGE:
+EXAMPLE:
      fn list apps
      fn list routes          (all routes)
      fn list routes <app>    (specific to an app)
@@ -223,7 +223,76 @@ USAGE:
      fn list config </path>
 ```
  
-more to come ...
+#### run
+```
+EXAMPLE:
+     fn run 
+```
+
+#### test
+```
+EXAMPLE:
+     fn test 
+```
+
+#### call
+```
+EXAMPLE:
+     fn call <app> </path> 
+```
+
+#### init
+```
+EXAMPLE:
+     fn init --runtime java/go/python/etc <function_name> 
+```
+
+#### deploy
+```
+EXAMPLE:
+     fn deploy --app <app>  
+```
+
+#### bump
+```
+EXAMPLE:
+     fn bump 
+```
+
+#### push
+```
+EXAMPLE:
+     fn push --registry <dockerhub_username> 
+```
+
+#### start
+```
+COMMANDS:
+     server    starts a functions server
+
+EXAMPLE:
+     fn start server
+```
+
+#### build-server
+```
+EXAMPLE:
+     fn build-server
+```
+
+#### version
+```
+EXAMPLE: 
+     fn version
+```
+
+#### help, h
+```
+EXAMPLE:
+     fn help
+     fn help create
+     fn help apps
+```
 
 ## Examples:
 #### Developer user experience (initial):
