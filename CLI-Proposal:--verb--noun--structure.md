@@ -14,6 +14,7 @@ The [Verb Noun matrix](https://github.com/fnproject/cli/wiki/CLI-Analysis#verb-t
 |run|get|
 |call|unset|
 |build|aws-import|
+|inspect||
 
 With the second-level commands referring to the groups:
 
@@ -76,6 +77,7 @@ Its common practice for other CLI's to logically group commands together within 
 |get|deploy|||
 |set|bump|||
 |unset|push|||
+|inspect|||
 
 ## Help Text:
 The result of 'fn help' would be as follows:
@@ -98,6 +100,7 @@ MANAGEMENT COMMANDS:
      get           get function call info per app
      set           set specific features ?
      unset         Unset specific features ?
+     inspect       retrieve one or all app properties
      aws-import    converts an existing Lambda function to an image, where the function code is downloaded to a 
                    directory in the current working directory that has the same name as the Lambda function.
 
@@ -198,6 +201,16 @@ COMMANDS:
 EXAMPLE:
      fn unset config app <app> <key> 
      fn unset config route <app> </path> <key> 
+```
+
+#### inspect
+```
+COMMANDS:
+     apps    retieve one or all app properties
+     routes  retieve one or all route properties
+EXAMPLE:
+     fn inspect apps <app>
+     fn inspect routes <app> </path>
 ```
 
 #### list, l
