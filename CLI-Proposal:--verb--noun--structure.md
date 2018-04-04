@@ -88,13 +88,12 @@ ENVIRONMENT VARIABLES:
 
 SERVER COMMANDS:
      start         start a functions server
-     update        pulls latest functions server
      build-server  builds custom fn server
 
 MANAGEMENT COMMANDS:
      create, c     create a new app/route
      list, l       list all app's/route's/calls
-     update, u     update an app/route
+     update, u     update an app/route/server/cli
      delete, d     delete an app/route
      get           get function call info per app
      set           set specific features ?
@@ -326,10 +325,8 @@ EXAMPLE:
 
 ~ $ fn unset (app?) config <app> <key>
 ~ $ fn unset (route?) config <app> </path> <key>
-```
-_This option is open for discussion as the approach proposec to take with 'list' is to use the plural of the object to replace the list command:_
-```
-~ $ fn apps config <app>                   ||         fn list apps config(s?) <app>
-~ $ fn routes config <app> </path>         ||         fn list routes config(s?) <app> </path>
+
+~ $ fn list apps config(s?) <app>        
+~ $ fn list routes config(s?) <app> </path>
 ```
 
