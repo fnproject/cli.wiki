@@ -10,10 +10,10 @@ The [Verb Noun matrix](https://github.com/fnproject/cli/wiki/CLI-Analysis#verb-t
 |init|update|
 |deploy|bump|
 |test|inspect|
-|help|set|
-|run|get|
-|call|unset|
-|build|import|
+|help|get|
+|run|unset|
+|call||
+|build||
 
 With the second-level commands referring to the groups:
 
@@ -73,11 +73,11 @@ Its common practice for other CLI's to logically group commands together within 
 |delete|bump|start|version|routes|
 |get|call|stop||inspect|
 |list|deploy|||calls|
-|set|import|||logs|
-|unset|init|||images|
-|update|push||||
-||run||||
+|unset|init|||logs|
+|update|push|||images|
+|run|||||
 ||test||||
+||||||
 
 ## Help Text:
 The result of 'fn help' would be as follows:
@@ -347,24 +347,6 @@ OPTIONS:
    --registry --registry username  Sets the Docker owner for images and optionally the registry. This will be prefixed to your function name for pushing to Docker registries. eg: --registry username will set your Docker Hub owner. `--registry registry.hub.docker.com/username` will set the registry and owner.
 ```
 
-#### import 
-```
-NAME:
-   fn import -  import an existing external function
-
-USAGE:
-   fn import [command] [command options] <arn> <region> <image/name>
-
-COMMANDS:
-    lamba 
-
-OPTIONS:
-   --payload value  Payload to pass to the function. This is usually a JSON object. (default: "{}")
-   --version value  Version of the function to import. (default: "$LATEST")
-   --download-only  Only download the function into a directory. Will not create a Docker image.
-   --config value   function configuration
-```
-
 #### start
 ```
 NAME:
@@ -443,15 +425,15 @@ EXAMPLE:
 
 #### Configuration Management Process
 ```
-~ $ fn set app config <app> <key> <value>
-~ $ fn set route config <app> </path> <key> <value>
+~ $ fn config ap <app> <key> <value>
+~ $ fn config route <app> </path> <key> <value>
 
-~ $ fn get app config <app> </path> <key>
-~ $ fn get route config <app> </path> <key>
+~ $ fn get config app <app> </path> <key>
+~ $ fn get config route <app> </path> <key>
 
-~ $ fn unset app config <app> <key>
-~ $ fn unset route config <app> </path> <key>
+~ $ fn unset config app <app> <key>
+~ $ fn unset config route <app> </path> <key>
 
-~ $ fn list apps config <app>        
-~ $ fn list routes config <app> </path>
+~ $ fn list config apps <app>        
+~ $ fn list config routes <app> </path>
 ```
