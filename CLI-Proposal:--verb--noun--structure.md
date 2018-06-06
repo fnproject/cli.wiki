@@ -423,7 +423,7 @@ EXAMPLE:
 
 #### Configuration Management Process
 ```
-~ $ fn config ap <app> <key> <value>
+~ $ fn config app <app> <key> <value>
 ~ $ fn config route <app> </path> <key> <value>
 
 ~ $ fn get config app <app> </path> <key>
