@@ -76,8 +76,6 @@ Its common practice for other CLI's to logically group commands together within 
 |unset|init|||logs|
 |update|push|||images|
 |run|test||||
-||||||
-||||||
 
 ## Help Text:
 The result of 'fn help' would be as follows:
