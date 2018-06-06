@@ -75,8 +75,8 @@ Its common practice for other CLI's to logically group commands together within 
 |list|deploy|||calls|
 |unset|init|||logs|
 |update|push|||images|
-|run|||||
-||test||||
+|run|test||||
+||||||
 ||||||
 
 ## Help Text:
